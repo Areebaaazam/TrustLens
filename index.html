@@ -1,28 +1,137 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#406aff" />
-    <link rel="manifest" href="/manifest.json" />
-    <title>TrustLens — See beyond the surface.</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-    <script>
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("/sw.js").catch(() => {})
-      }
-      if ("launchQueue" in window) {
-        window.launchQueue.setConsumer(() => {})
-      }
-      window.__deferredPrompt = null;
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        window.__deferredPrompt = e;
-        window.dispatchEvent(new CustomEvent("install-ready"));
-      });
-    </script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TrustLens helps you spot scam warning signs and decide what to verify. Explore three fictional cases in a public, browser-only demo.">
+  <meta name="theme-color" content="#f5efe3">
+  <meta property="og:title" content="TrustLens | Pause before you trust">
+  <meta property="og:description" content="An interactive scam-awareness casebook by Areeba Azam.">
+  <title>TrustLens | Pause before you trust</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./workbench.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#workbench">Skip to the casebook</a>
+<header class="shell topbar" id="top">
+  <a class="brand" href="#top"><img src="./favicon.svg" width="31" height="31" alt=""><span>TrustLens<span class="brand-dot">.</span></span></a>
+  <nav aria-label="Main navigation">
+    <a href="#workbench">Casebook</a>
+    <a href="#about">About</a>
+    <a class="repo" href="https://github.com/Areebaaazam/TrustLens">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <section class="shell hero" aria-labelledby="title">
+    <div class="hero-text">
+      <p class="eyebrow"><span></span> Signal desk / Public prototype</p>
+      <h1 id="title">Pause before<br>you <em>trust.</em></h1>
+      <p class="lead">TrustLens helps you spot warning signs in suspicious messages and work out what to verify before you click, reply, or pay.</p>
+      <a class="button" href="#workbench">Open the casebook <span aria-hidden="true">↘</span></a>
+      <p class="micro hero-note">Fictional cases only <span aria-hidden="true">/</span> No sign-in or uploads</p>
+    </div>
+    <div class="lens-art" aria-hidden="true">
+      <div class="art-top"><span><i></i> SIGNAL STUDY</span><span>FIG. 01</span></div>
+      <svg viewBox="0 0 500 340" class="optic" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#e8d9b5" stroke-opacity=".14"/></pattern>
+          <radialGradient id="halo"><stop stop-color="#eabc78" stop-opacity=".22"/><stop offset="1" stop-color="#eabc78" stop-opacity="0"/></radialGradient>
+          <linearGradient id="beam"><stop stop-color="#d49043" stop-opacity="0"/><stop offset="1" stop-color="#efbd67" stop-opacity=".75"/></linearGradient>
+        </defs>
+        <path d="M0 0h500v340H0Z" fill="url(#grid)"/>
+        <circle cx="252" cy="171" r="164" fill="url(#halo)"/>
+        <path d="M25 171h450M252 17v292M98 77v189m309-189v189" stroke="#e8d9b5" stroke-opacity=".28" stroke-dasharray="4 6"/>
+        <g transform="translate(252 171)">
+          <ellipse rx="186" ry="116" transform="rotate(-19)" stroke="#a58b61" stroke-opacity=".48"/>
+          <ellipse rx="186" ry="116" transform="rotate(20)" stroke="#a58b61" stroke-opacity=".48"/>
+          <circle r="122" stroke="#e5b86d" stroke-opacity=".7"/>
+          <circle r="106" stroke="#e5b86d" stroke-opacity=".42" stroke-dasharray="1 6"/>
+          <circle r="85" stroke="#ead5a6" stroke-opacity=".42" />
+          <g class="orbit">
+            <path d="M0 0L113-45A122 122 0 0 1 122 0Z" fill="url(#beam)"/>
+            <path d="M0 0h122" stroke="#ffc77a" stroke-width="1.5"/>
+            <circle cx="121" cy="0" r="4" fill="#ffc77a"/>
+          </g>
+          <path d="M-84 0S-50-47 0-47 84 0 84 0 50 47 0 47-84 0-84 0Z" fill="#252019" stroke="#eac785" stroke-width="2"/>
+          <circle r="33" fill="#32291d" stroke="#eac785"/><circle r="24" stroke="#eac785" stroke-dasharray="1 4"/>
+          <circle class="pupil" r="12" fill="#ffba62"/><circle cx="4" cy="-4" r="3" fill="#fff2ce"/>
+          <path d="M-141 0h12m258 0h12M0-141v12m0 258v12" stroke="#ffe1ac" stroke-width="1.6"/>
+        </g>
+        <g stroke="#dfb575">
+          <path d="m109 215-19 27H46m337-127 20-28h52" stroke-dasharray="3 4"/>
+          <circle cx="109" cy="215" r="3" fill="#dfb575"/><circle cx="383" cy="115" r="3" fill="#dfb575"/>
+        </g>
+        <g fill="#ebcf9b" font-family="monospace" font-size="10" letter-spacing="1.1"><text x="35" y="259">01 / CONTEXT</text><text x="400" y="75">02 / SIGNAL</text></g>
+      </svg>
+      <div class="art-bottom"><span>LOOK TWICE.</span><span>INDEPENDENT VERIFICATION</span></div>
+    </div>
+  </section>
+  <div class="belt" aria-label="Signal types">
+    <div class="shell belt-inner">
+      <span><strong>01</strong> Payment requests</span><span><strong>02</strong> Sign-in pressure</span>
+      <span><strong>03</strong> Impersonation</span><span><strong>04</strong> Requests for codes</span>
+    </div>
+  </div>
+  <section class="shell section" id="workbench" aria-labelledby="casebook">
+    <div class="section-top">
+      <div><p class="eyebrow"><span></span> 01 / Interactive prototype</p><h2 id="casebook">The casebook.</h2></div>
+      <p>Choose a fictional scenario, inspect the evidence, and see what to verify before you act.</p>
+    </div>
+    <div class="desk">
+      <div class="desk-bar"><span><i></i> Case reader</span><span>Fictional samples / Static demo</span></div>
+      <div class="desk-body">
+        <aside class="files" aria-label="Fictional scenarios">
+          <p class="micro file-label">Choose a case</p>
+          <div class="file-list">
+            <button type="button" data-case="recruit" aria-pressed="true"><small>01 / Hiring</small><strong>The upfront fee</strong><span aria-hidden="true">↗</span></button>
+            <button type="button" data-case="signin" aria-pressed="false"><small>02 / Account</small><strong>The sign-in alert</strong><span aria-hidden="true">↗</span></button>
+            <button type="button" data-case="receipt" aria-pressed="false"><small>03 / Purchase</small><strong>The expected receipt</strong><span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="files-note">This demo does not accept real messages or use an AI service.</p>
+        </aside>
+        <article class="reading" id="result" aria-labelledby="case-title">
+          <div class="case-head"><p class="micro" id="case-id">CASE 01 / HIRING</p><span id="case-status" class="status" data-level="risk">Warning signs present</span></div>
+          <h3 id="case-title">The upfront fee</h3>
+          <p class="scenario" id="case-summary">An applicant receives an unexpected message about an internship. The sender asks for an onboarding payment before the applicant can confirm the offer through the company’s hiring portal.</p>
+          <div class="case-columns">
+            <div>
+              <h4>What stands out</h4>
+              <ul id="signals" class="signals">
+                <li><strong>Upfront payment</strong><span>Someone is asking for money before you can confirm there is a real position.</span></li>
+                <li><strong>Unverified sender</strong><span>The message alone does not establish any connection to the employer.</span></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Safer next steps</h4>
+              <ol id="actions" class="actions">
+                <li>Do not send money or personal documents.</li>
+                <li>Look up the employer’s careers page independently and verify the job and recruiter.</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="announcement" class="sr-only" aria-live="polite"></p>
+      <noscript><p class="no-js">JavaScript is off. The first case is shown above; switching cases requires JavaScript.</p></noscript>
+    </div>
+  </section>
+  <section class="shell section about" id="about" aria-labelledby="about-heading">
+    <div class="section-top">
+      <div><p class="eyebrow"><span></span> 02 / About the project</p><h2 id="about-heading">Built for the second look.</h2></div>
+      <p>A fake internship offer and a string of lottery texts made Areeba Azam wonder what people miss when a message catches them off guard. TrustLens was her answer.</p>
+    </div>
+    <div class="build-grid">
+      <article><p class="micro">01 / PUBLIC CASEBOOK</p><h3>Learn from examples.</h3><p>Three fictional cases demonstrate the difference between a red flag, a reason to verify, and a message with no obvious warning signs. The text and outcomes are built into this page.</p></article>
+      <article><p class="micro">02 / ORIGINAL APP</p><h3>Inspect a message.</h3><p>The repository app uses a React interface, an Express API, and Google Gemini to analyze pasted text. It requires separate setup and an API key. It is not running on this site.</p><a href="https://github.com/Areebaaazam/TrustLens#getting-started">Open the repository <span aria-hidden="true">↗</span></a></article>
+    </div>
+    <p class="caution"><strong>A warning sign is not proof.</strong> An example with no obvious red flags is not a guarantee. When in doubt, verify through a trusted channel you find yourself.</p>
+  </section>
+</main>
+<footer class="shell footer">
+  <a class="brand" href="#top"><img src="./favicon.svg" width="24" height="24" alt=""><span>TrustLens<span class="brand-dot">.</span></span></a>
+  <p>© 2026 Areeba Azam. All rights reserved.</p>
+  <a href="https://github.com/Areebaaazam/TrustLens/blob/main/LICENSE">Code rights <span aria-hidden="true">↗</span></a>
+</footer>
+</body>
 </html>
