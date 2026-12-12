@@ -150,3 +150,4 @@ h2{font-size:clamp(46px,6.9vw,88px);line-height:.97;margin-top:12px}
  .footer p{order:3;flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.button svg{width:15px;height:15px;vertical-align:middle}.repo svg,.file-list svg,.build-grid a svg,.footer a svg{vertical-align:-1px;width:.8em;height:.8em}.file-list svg{width:13px;height:13px}
