@@ -4,22 +4,7 @@
 
 TrustLens analyses suspicious SMS, emails, DMs, and job offers for common scam signals — urgency, impersonation, payment requests, credential phishing, and more. Paste a message, get a verdict with evidence and recommended actions.
 
-**[Open the public casebook](https://areebaaazam.github.io/TrustLens/)** · **[Code permissions](./LICENSE)**
-
-Areeba Azam started TrustLens after receiving a fake internship offer and several fake lottery messages. The aim is to show people *why* a message deserves a second look and give them a verification step they can take independently.
-
-## Two ways to try TrustLens
-
-| Component | How it works | Where it runs |
-|---|---|---|
-| Public casebook | Three fictional case summaries with predefined warning signs, evidence, and next steps. It has no message entry, external model calls, API keys, or database. | GitHub Pages, from the `gh-pages` branch |
-| Local interface | Paste a message and inspect the model’s verdict, the flags it found, and recommended actions. | React and Vite in your browser |
-| Local API | `POST /api/analyze` relays submitted text to Gemini and returns a structured response. | Express and Google Gemini, with a server-side API key |
-| Interpretation | A warning sign is a reason to verify, not proof of a scam. Model scores have not been established as calibrated probabilities. | Both experiences |
-
-The public casebook illustrates the workflow with fictional examples. It does not run the original Gemini-backed app. To run that application, follow the setup steps below.
-
-## Features of the local app
+## Features
 
 - **Three verdicts** — SCAM / SUSPICIOUS / LEGIT with model confidence estimate
 - **Evidence breakdown** — specific red flags with severity and explanations
@@ -119,7 +104,3 @@ The Gemini system prompt includes context classification rules to avoid common f
 ## Privacy
 
 Submitted text is sent to an external AI service only while analysis runs. Nothing is stored or logged. Remove OTPs, account numbers, and other sensitive details before investigating.
-
-## Code rights
-
-© 2026 Areeba Azam. All rights reserved for her original code and assets. No open-source license is granted for those materials; reuse requires permission, subject to applicable law and GitHub’s terms. Third-party materials keep their own terms. See [LICENSE](./LICENSE).
